@@ -14,8 +14,14 @@ const SORT_LABELS: Record<SortMode, string> = {
   mcap: "Market cap",
 };
 
+interface HistoryRow {
+  t: number;
+  changes: Record<string, number | null>;
+}
+
 export function Feed() {
   const [snapshots, setSnapshots] = useState<Record<string, BasketSnapshot>>({});
+  const [historyRows, setHistoryRows] = useState<HistoryRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [sort, setSort] = useState<SortMode>("movers");
@@ -39,13 +45,35 @@ export function Feed() {
         if (!cancelled) setLoading(false);
       }
     }
+    async function loadHistory() {
+      try {
+        const res = await fetch("/api/history");
+        if (!res.ok) return;
+        const data = (await res.json()) as { rows: HistoryRow[] };
+        if (!cancelled) setHistoryRows(data.rows);
+      } catch {
+        // sparklines are a nice-to-have; ignore failures
+      }
+    }
     load();
+    loadHistory();
     const t = setInterval(load, 60_000);
     return () => {
       cancelled = true;
       clearInterval(t);
     };
   }, []);
+
+  const historyByBasket = useMemo(() => {
+    const out: Record<string, number[]> = {};
+    for (const row of historyRows) {
+      for (const [id, v] of Object.entries(row.changes)) {
+        if (v == null) continue;
+        (out[id] ??= []).push(v);
+      }
+    }
+    return out;
+  }, [historyRows]);
 
   const rows = useMemo(() => {
     let list = baskets.map((b) => ({ basket: b, snapshot: snapshots[b.id] }));
@@ -113,6 +141,7 @@ export function Feed() {
               key={basket.id}
               basket={basket}
               snapshot={snapshot}
+              history={historyByBasket[basket.id] ?? []}
               saved={isSaved(basket.id)}
               onToggleSave={() => toggle(basket.id)}
             />

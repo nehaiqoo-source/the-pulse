@@ -5,15 +5,17 @@ import type { Basket } from "@/baskets";
 import type { BasketSnapshot } from "@/app/api/categories/route";
 import { toneEmoji, vibeSentence } from "@/lib/vibe";
 import { formatCompactUsd } from "@/lib/format";
+import { Sparkline } from "@/components/Sparkline";
 
 interface Props {
   basket: Basket;
   snapshot: BasketSnapshot | undefined;
+  history: number[];
   saved: boolean;
   onToggleSave: () => void;
 }
 
-export function BasketCard({ basket, snapshot, saved, onToggleSave }: Props) {
+export function BasketCard({ basket, snapshot, history, saved, onToggleSave }: Props) {
   const change = snapshot?.change24h ?? null;
   const isUp = (change ?? 0) >= 0;
   const changeLabel = change == null ? "—" : `${isUp ? "+" : ""}${change.toFixed(1)}%`;
@@ -61,6 +63,7 @@ export function BasketCard({ basket, snapshot, saved, onToggleSave }: Props) {
         </div>
 
         <div className="flex items-center gap-2 text-sm">
+          <Sparkline values={history} />
           <span
             className={`num font-semibold rounded-full px-2.5 py-1 ${
               change == null ? "bg-surface-2 text-muted" : isUp ? "bg-long/15 text-long" : "bg-short/15 text-short"

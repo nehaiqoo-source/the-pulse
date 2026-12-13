@@ -52,3 +52,84 @@ body {
 .num {
   font-variant-numeric: tabular-nums;
 }
+
+/* The logo's one animated element: a literal heartbeat/radar blip behind the badge. */
+.logo-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.55;
+  animation: pulse-ring 1.8s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-ping {
+    animation: none;
+    display: none;
+  }
+}
+
+/* Basket Debates get their own "arena" palette: a head-to-head clash reads differently
+   from the calm green feed, so it gets a distinct violet surface and warmer text instead
+   of the site default. Scoped custom properties so every bg-surface/border-line/text-muted
+   utility already in DebateCard picks this up without per-element overrides. */
+.debate-arena {
+  --surface: #2a1452;
+  --surface-2: #3a1f72;
+  --border: #5b3aa0;
+  --muted: #c9b8f0;
+  --accent: #c084fc;
+  background: var(--surface);
+  color: #f4ecff;
+}
+
+/* Wallet-adapter default UI, restyled to roughly match the site's rounded/flat look.
+   Uses the raw --surface/--accent/etc. vars (not the Tailwind --color-* aliases, which
+   get baked to a static value at build time) so a scoped override like .debate-arena's
+   still reaches this button. */
+.wallet-btn-wrap .wallet-adapter-button {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  height: auto;
+  padding: 0.5rem 1rem;
+  line-height: 1.25;
+}
+
+.wallet-btn-wrap .wallet-adapter-button:not([disabled]):hover {
+  background: var(--surface-2);
+  border-color: var(--accent);
+}
+
+.wallet-btn-wrap .wallet-adapter-button-trigger {
+  background: var(--accent);
+  color: #fff;
+}
+
+.wallet-adapter-modal-wrapper {
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 1.5rem;
+}
+
+.wallet-adapter-modal-button-close {
+  background: var(--surface-2);
+}
+
+.wallet-adapter-modal-title {
+  color: var(--text);
+}

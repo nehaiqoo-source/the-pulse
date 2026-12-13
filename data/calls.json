@@ -1,0 +1,17 @@
+{
+  "calls": [
+    {
+      "id": "meme-token-1797168794176",
+      "basketId": "meme-token",
+      "wallet": "GAVZ3fit2WHSDJcxvY8Zj8d2V9sQK7hz9QNgwyWJpnzP",
+      "direction": "Bullish",
+      "createdAt": 1797168794176,
+      "resolvesAt": 1797255194176,
+      "memoTxSig": "4rRaYCdyLS7kX3XhZqTBVLhFaRW1EDpbPTQvXz7zbWPnjjXvS5W3LYG15WxTpF9GQTN8TfGSfb8hTo8ccnp8SghA",
+      "baselineChangePct": 0.6574588876893616,
+      "resolved": false,
+      "outcome": null,
+      "actualChangePct": null
+    }
+  ]
+}

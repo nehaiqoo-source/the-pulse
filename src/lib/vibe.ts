@@ -36,7 +36,7 @@ export function vibeSentence(basketName: string, change24h: number | null, mover
   const tone = toneWord(change24h);
   const pct = Math.abs(change24h).toFixed(1);
   const direction = change24h >= 0 ? "up" : "down";
-  const base = `${basketName} are ${tone} — ${direction} ${pct}% today`;
+  const base = `${basketName} are ${tone}: ${direction} ${pct}% today`;
 
   if (!mover) return `${base}.`;
 

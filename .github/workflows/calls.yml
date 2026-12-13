@@ -1,0 +1,51 @@
+# Resolves pending "Call It" predictions once their 24h window is up, against real
+# CoinGecko data. Runs hourly so calls don't sit unresolved too long after they come due
+# (faster cadence than the unrelated history-logger, which just fills in sparkline data).
+# Secret needed: COINGECKO_API_KEY.
+name: calls
+
+on:
+  schedule:
+    - cron: "0 * * * *" # every hour
+  workflow_dispatch:
+
+concurrency:
+  group: calls
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run resolve-calls
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+      - name: Commit resolved calls
+        run: |
+          git config user.name "the-pulse-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/calls.json
+          if git diff --cached --quiet; then
+            echo "No change, nothing to commit."
+          else
+            git commit -m "chore: resolve calls $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            # Retry a few times in case another run (manual trigger, overlapping
+            # schedule) pushed to main in between our checkout and this push.
+            for i in 1 2 3 4 5; do
+              git push && break
+              echo "Push rejected, rebasing onto latest main and retrying ($i)..."
+              git fetch origin main
+              git rebase origin/main
+              sleep $((i * 3))
+            done
+          fi

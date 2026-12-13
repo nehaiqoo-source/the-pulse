@@ -1,0 +1,96 @@
+{
+  "debates": [
+    {
+      "id": "ai-agents-vs-meme-token-1797169204776",
+      "basketA": "ai-agents",
+      "basketB": "meme-token",
+      "createdAt": 1797169204776,
+      "resolvesAt": 1797255604776,
+      "resolved": false,
+      "outcome": null,
+      "baselineChangeA": 0.8934625790146231,
+      "baselineChangeB": 0.4495679441643679,
+      "actualChangeA": null,
+      "actualChangeB": null,
+      "positions": [
+        {
+          "wallet": "8PfhwVhNtDNdYZqBDG6aGj7cHTP2wv2UVEC5Ry8p7uQH",
+          "side": "A",
+          "argument": "Test argument from automated test — A pumps harder.",
+          "memoTxSig": "479mqDm1HbsYiUHHKjkMVTqxDnJBvexN1cSPYAp1Si4gHVimtep7LnY5o6ijkzVe2M9mCsPA2237qHjtYUEhrXnP",
+          "placedAt": 1797169365959
+        }
+      ]
+    },
+    {
+      "id": "gaming-vs-meme-token-1797170490848",
+      "basketA": "gaming",
+      "basketB": "meme-token",
+      "createdAt": 1797170490848,
+      "resolvesAt": 1797256890848,
+      "resolved": false,
+      "outcome": null,
+      "baselineChangeA": 0.603767883492037,
+      "baselineChangeB": 0.7034818230812674,
+      "actualChangeA": null,
+      "actualChangeB": null,
+      "positions": []
+    },
+    {
+      "id": "dog-themed-coins-vs-real-world-assets-rwa-1797170490849",
+      "basketA": "dog-themed-coins",
+      "basketB": "real-world-assets-rwa",
+      "createdAt": 1797170490849,
+      "resolvesAt": 1797256890849,
+      "resolved": false,
+      "outcome": null,
+      "baselineChangeA": 0.3980535786439475,
+      "baselineChangeB": 0.8528110301106223,
+      "actualChangeA": null,
+      "actualChangeB": null,
+      "positions": []
+    },
+    {
+      "id": "gaming-vs-artificial-intelligence-1797170490850",
+      "basketA": "gaming",
+      "basketB": "artificial-intelligence",
+      "createdAt": 1797170490850,
+      "resolvesAt": 1797256890850,
+      "resolved": false,
+      "outcome": null,
+      "baselineChangeA": 0.603767883492037,
+      "baselineChangeB": 1.0340648725031967,
+      "actualChangeA": null,
+      "actualChangeB": null,
+      "positions": []
+    },
+    {
+      "id": "privacy-coins-vs-depin-1797170490851",
+      "basketA": "privacy-coins",
+      "basketB": "depin",
+      "createdAt": 1797170490851,
+      "resolvesAt": 1797256890851,
+      "resolved": false,
+      "outcome": null,
+      "baselineChangeA": -0.37530548580960377,
+      "baselineChangeB": 1.1392257588664916,
+      "actualChangeA": null,
+      "actualChangeB": null,
+      "positions": []
+    },
+    {
+      "id": "privacy-coins-vs-dog-themed-coins-1797170490852",
+      "basketA": "privacy-coins",
+      "basketB": "dog-themed-coins",
+      "createdAt": 1797170490852,
+      "resolvesAt": 1797256890852,
+      "resolved": false,
+      "outcome": null,
+      "baselineChangeA": -0.37530548580960377,
+      "baselineChangeB": 0.3980535786439475,
+      "actualChangeA": null,
+      "actualChangeB": null,
+      "positions": []
+    }
+  ]
+}

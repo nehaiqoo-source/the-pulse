@@ -2,10 +2,10 @@
 
 A feed for crypto culture, not a trading terminal.
 
-The Pulse shows what narrative "baskets" of crypto - meme coins, AI agent tokens, dog
-coins, cat coins, frog coins, DePIN, RWA, and more - are doing right now, in one plain
-sentence each. No candlestick charts, no leverage, no jargon: just "Dog Coins are
-having a good week - up 12%, led by DOGE."
+The Pulse shows what narrative "baskets" of crypto (meme coins, AI agent tokens, dog
+coins, cat coins, frog coins, DePIN, RWA, and more) are doing right now, in one plain
+sentence each. No candlestick charts, no leverage, no jargon: just "Dog Coins are having
+a good week: up 12%, led by DOGE."
 
 Built for the CoinGecko × Superteam **Long Tail** hackathon, Consumer Apps track.
 
@@ -17,7 +17,7 @@ Built for the CoinGecko × Superteam **Long Tail** hackathon, Consumer Apps trac
 - **Plain language over jargon.** Every card is a sentence a non-trader can read in two
   seconds, not a chart that needs interpretation.
 - **Optional personalization with zero friction.** Saving a basket to "My Watchlist" is
-  a tap that writes to `localStorage` in your own browser - no sign-up required, and
+  a tap that writes to `localStorage` in your own browser. No sign-up required, and
   nothing is sent to any server.
 
 Think "a news feed for crypto narratives," not a terminal.
@@ -35,12 +35,12 @@ Think "a news feed for crypto narratives," not a terminal.
   in the route handler, plus a 60s `next: { revalidate }` on each `fetch`), so the app
   stays close to live without hammering the API.
 - `/coins/categories` only returns a current snapshot (no history), so there is no
-  sparkline in v1 - just the real 24h % change number. See "Future: history" below for
+  sparkline in v1: just the real 24h % change number. See "Future: history" below for
   the stepping stone that's already in place for that.
 
 ## The "vibe" sentence
 
-Fully deterministic - **no LLM calls**. `src/lib/vibe.ts` picks a tone word from
+Fully deterministic, with **no LLM calls**. `src/lib/vibe.ts` picks a tone word from
 thresholds on the 24h market-cap change (`exploding` / `pumping` / `having a good
 week` / `holding steady` / `cooling off` / `getting rekt` / `in freefall`), and names
 the basket's biggest mover among its top-3 coins when the direction is informative.
@@ -48,15 +48,15 @@ Every number in the sentence is real data from the API call above.
 
 ## Project layout
 
-- `src/baskets.ts` - the 13 tracked CoinGecko categories, with emoji and a one-line
+- `src/baskets.ts`: the 13 tracked CoinGecko categories, with emoji and a one-line
   "why this basket exists" blurb per category (hand-written, for personality).
-- `src/app/api/categories/route.ts` - server route that talks to CoinGecko.
-- `src/lib/vibe.ts` - the plain-English sentence generator.
-- `src/lib/useWatchlist.ts` - the `localStorage`-backed watchlist hook.
-- `src/components/Feed.tsx` - fetches the snapshot, handles sorting and the watchlist
+- `src/app/api/categories/route.ts`: server route that talks to CoinGecko.
+- `src/lib/vibe.ts`: the plain-English sentence generator.
+- `src/lib/useWatchlist.ts`: the `localStorage`-backed watchlist hook.
+- `src/components/Feed.tsx`: fetches the snapshot, handles sorting and the watchlist
   filter.
-- `src/components/BasketCard.tsx` - one basket's card.
-- `scripts/history-logger.ts` - optional local logger, see below.
+- `src/components/BasketCard.tsx`: one basket's card.
+- `scripts/history-logger.ts`: optional local logger, see below.
 
 ## Setup
 
@@ -80,7 +80,7 @@ npm run build
 
 `scripts/history-logger.ts` is a small, self-contained script that appends one JSON
 row (each basket's 24h change) to `data/history.json` when run. It's a stepping stone
-toward real sparklines, nothing more - there is **no scheduler and no publishing step**
+toward real sparklines, nothing more. There is **no scheduler and no publishing step**
 wired up yet. The natural next step (modeled on `long-tail-perps/scripts/history.ts`)
 would be a GitHub Action that runs this on a cron and commits `history.json` to a
 dedicated `history` branch, the same way the author's other hackathon project does it.
@@ -89,5 +89,5 @@ That's deliberately out of scope for this submission.
 ## Status: local only
 
 This project has been built and verified **entirely locally**. There is no public
-GitHub repository and no live deployment yet - publishing (a public repo) and
+GitHub repository and no live deployment yet. Publishing (a public repo) and
 deploying (Vercel) are the next step, to be done separately.

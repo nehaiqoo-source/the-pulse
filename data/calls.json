@@ -12,6 +12,19 @@
       "resolved": false,
       "outcome": null,
       "actualChangePct": null
+    },
+    {
+      "id": "real-world-assets-rwa-1797219488201",
+      "basketId": "real-world-assets-rwa",
+      "wallet": "4ikCoCZtSzzxybtLDzp6Qj5yaBS4FAK6hZJvqqYc8PhJ",
+      "direction": "Bullish",
+      "createdAt": 1797219488201,
+      "resolvesAt": 1797305888201,
+      "memoTxSig": "2jj1FCGWPVfEcdxnPTVoHpTtk1TkXgU7LAY754gM3fSZ1nUUELcTqXRLVaCkxWUXy31TsQipcCRLX2dUo2TiJmhA",
+      "baselineChangePct": -42.80253839441448,
+      "resolved": false,
+      "outcome": null,
+      "actualChangePct": null
     }
   ]
 }

@@ -22,9 +22,9 @@
       "resolvesAt": 1797305888201,
       "memoTxSig": "2jj1FCGWPVfEcdxnPTVoHpTtk1TkXgU7LAY754gM3fSZ1nUUELcTqXRLVaCkxWUXy31TsQipcCRLX2dUo2TiJmhA",
       "baselineChangePct": -42.80253839441448,
-      "resolved": false,
-      "outcome": null,
-      "actualChangePct": null
+      "resolved": true,
+      "outcome": "hit",
+      "actualChangePct": 1.9420865302735446
     }
   ]
 }
